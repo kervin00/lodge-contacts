@@ -50,7 +50,5 @@ It showcases a simple **Contact Manager** with some enhanced Backpack features.
 
 4. Configure database in .env and run migrations:
     ```bash
-    php artisan migrate
+    php artisan migrate --seed
     ```
-
-    1
