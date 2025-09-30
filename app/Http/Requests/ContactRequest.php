@@ -27,8 +27,7 @@ class ContactRequest extends FormRequest
         return [
             'name'     => 'required|string|min:2|max:255',
             'email'    => 'required|email|max:255|unique:contacts,email,' . $this->id,
-            'notes'    => 'nullable|string|max:2000',
-            'birthday' => 'nullable|date',
+            'note'    => 'required|string|max:2000',
             'image'    => 'nullable|image|max:2048',
         ];
     }
@@ -43,8 +42,7 @@ class ContactRequest extends FormRequest
         return [
             'name'     => 'full name',
             'email'    => 'email address',
-            'notes'    => 'notes',
-            'birthday' => 'birthday',
+            'note'    => 'notes',
             'image'    => 'contact photo',
         ];
     }
@@ -60,6 +58,7 @@ class ContactRequest extends FormRequest
             'name.required'  => 'Please enter the contact’s name.',
             'email.required' => 'An email is required for each contact.',
             'email.unique'   => 'This email is already assigned to another contact.',
+            'note.required' => 'An note is required for each contact.',
             'image.image'    => 'The contact photo must be an image file.',
             'image.max'      => 'The contact photo may not be larger than 2MB.',
         ];

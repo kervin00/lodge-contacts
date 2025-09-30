@@ -42,14 +42,13 @@ class ContactCrudController extends CrudController
         CRUD::column('name')->label('Full Name');
         CRUD::column('email')->label('Email Address');
 
-        // Show thumbnail image in list view
         CRUD::addColumn([
             'name'   => 'image',
             'label'  => 'Photo',
             'type'   => 'image',
-            'prefix' => 'storage/',
             'height' => '50px',
             'width'  => '50px',
+            'disk'   => 'public',
         ]);
 
         // Extra fancy column: show created_at as time ago
@@ -60,17 +59,13 @@ class ContactCrudController extends CrudController
             'format' => 'MMM DD, YYYY HH:mm',
         ]);
 
-        // Enable export buttons (CSV, XLS)
-        $this->crud->enableExportButtons();
+        CRUD::addColumn([
+            'name'    => 'note',
+            'label'   => 'Note',
+            'type'    => 'text',
+            'escaped' => false, // <-- allow HTML rendering
+        ]);
 
-        // Simple text filter for name
-        $this->crud->addFilter([
-            'type' => 'text',
-            'name' => 'name',
-            'label'=> 'Name'
-        ], false, function($value) {
-            $this->crud->addClause('where', 'name', 'LIKE', "%$value%");
-        });
     }
 
     /**
@@ -82,42 +77,50 @@ class ContactCrudController extends CrudController
     protected function setupCreateOperation()
     {
         CRUD::setValidation(ContactRequest::class);
+
         CRUD::field('name')->type('text');
         CRUD::field('email')->type('email');
 
         CRUD::addField([
             'name'   => 'image',
             'label'  => 'Contact Photo',
-            'type'   => 'upload',
+            'type'   => 'upload',   // upload moves file to storage
             'upload' => true,
             'disk'   => 'public',
         ]);
 
-        // WYSIWYG editor for notes (fancy Backpack field)
         CRUD::addField([
-            'name'  => 'notes',
-            'label' => 'Notes',
+            'name'  => 'note',
+            'label' => 'Note',
             'type'  => 'summernote', // or 'ckeditor'
+            'options' => [],
         ]);
 
-        // Date picker
-        CRUD::addField([
-            'name'  => 'birthday',
-            'label' => 'Birthday',
-            'type'  => 'date_picker',
-            'date_picker_options' => [
-                'todayBtn' => 'linked',
-                'format'   => 'yyyy-mm-dd',
-            ],
-        ]);
+    }
 
-        // File upload (photo)
-        CRUD::addField([
+    protected function setupShowOperation()
+    {
+        CRUD::column('name')->label('Full Name');
+        CRUD::column('email')->label('Email Address');
+        CRUD::addColumn([
             'name'   => 'image',
-            'label'  => 'Contact Photo',
-            'type'   => 'upload',
-            'upload' => true,
+            'label'  => 'Photo',
+            'type'   => 'image',
+            'height' => '50px',
+            'width'  => '50px',
             'disk'   => 'public',
+        ]);
+        CRUD::addColumn([
+            'name'    => 'note',
+            'label'   => 'Note',
+            'type'    => 'text',
+            'escaped' => false, // <-- allow HTML rendering
+        ]);
+        CRUD::addColumn([
+            'name'  => 'created_at',
+            'label' => 'Added',
+            'type'  => 'datetime',
+            'format' => 'MMM DD, YYYY HH:mm',
         ]);
     }
 
@@ -131,4 +134,6 @@ class ContactCrudController extends CrudController
     {
         $this->setupCreateOperation();
     }
+
+
 }
