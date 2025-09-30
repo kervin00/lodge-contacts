@@ -15,6 +15,7 @@ class Contact extends Model
         'email',
         'image',
         'note',
+        'status',
     ];
 
     public function setImageAttribute($value)

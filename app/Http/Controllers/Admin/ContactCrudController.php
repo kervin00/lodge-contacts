@@ -42,6 +42,9 @@ class ContactCrudController extends CrudController
         CRUD::column('name')->label('Full Name');
         CRUD::column('email')->label('Email Address');
 
+        // $this->crud->enableBulkActions();
+        // $this->crud->addBulkDeleteButton();
+
         CRUD::addColumn([
             'name'   => 'image',
             'label'  => 'Photo',
@@ -65,6 +68,19 @@ class ContactCrudController extends CrudController
             'type'    => 'text',
             'escaped' => false, // <-- allow HTML rendering
         ]);
+
+        CRUD::addColumn([
+        'name'      => 'status',
+        'label'     => 'Status',
+        'type'      => 'closure',
+        'function'  => function($entry) {
+            $color = $entry->status === 'vip' ? 'green' : 'gray';
+            $text  = strtoupper($entry->status);
+            return "<span style='background-color: {$color}; color: white; padding: 2px 6px; border-radius: 4px;'>{$text}</span>";
+        },
+        'escaped' => false, // Allow HTML rendering
+    ]);
+
 
     }
 
@@ -96,6 +112,19 @@ class ContactCrudController extends CrudController
             'options' => [],
         ]);
 
+         // Status dropdown for Create/Update
+        CRUD::addField([
+            'name'    => 'status',
+            'label'   => 'Status',
+            'type'    => 'select_from_array',
+            'options' => [
+                'vip'     => 'VIP',
+                'regular' => 'Regular',
+            ],
+            'allows_null' => false,
+            'default'     => 'regular',
+        ]);
+
     }
 
     protected function setupShowOperation()
@@ -116,6 +145,19 @@ class ContactCrudController extends CrudController
             'type'    => 'text',
             'escaped' => false, // <-- allow HTML rendering
         ]);
+
+        CRUD::addColumn([
+            'name'      => 'status',
+            'label'     => 'Status',
+            'type'      => 'closure',
+            'function'  => function($entry) {
+                $color = $entry->status === 'vip' ? 'green' : 'gray';
+                $text  = strtoupper($entry->status);
+                return "<span style='background-color: {$color}; color: white; padding: 4px 8px; border-radius: 4px;'>{$text}</span>";
+            },
+            'escaped' => false, // allow HTML
+        ]);
+
         CRUD::addColumn([
             'name'  => 'created_at',
             'label' => 'Added',

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('image')->nullable(); // store path
             $table->text('note')->nullable();
+            $table->string('status')->default('regular');
             $table->timestamps();
         });
     }
