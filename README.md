@@ -16,13 +16,25 @@ It showcases a simple **Contact Manager** with some enhanced Backpack features.
 
 ---
 
+## ⏱ Time Log for Test Task
+
+| Step | Description | Duration |
+|------|-------------|---------|
+| 1 | Fresh Laravel installation | 7 mins |
+| 2 | Install Backpack | 7 mins |
+| 3 | Create simple contact manager (name, email, image) | 1 hr |
+| 4 | Fancy features & polish | 2 hrs |
+
+**Total Duration:** ~3 hr 14 mins
+
+---
+
 ## ⚙️ Installation
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/lodge-contacts.git
+   git clone https://github.com/kervin00/lodge-contacts
    cd lodge-contacts
-   ```
 
 2. Install dependencies:
     ```bash
